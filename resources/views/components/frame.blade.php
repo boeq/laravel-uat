@@ -14,7 +14,7 @@
     {{ $slot }}
 </section>
 
-<div class="flex items-center gap-2">
+<div data-uat-controls class="flex items-center gap-2">
     <button
         type="button"
         data-uat-hide
@@ -29,7 +29,11 @@
         type="button"
         data-uat-toggle
         aria-expanded="false"
-        class="relative inline-flex h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold shadow-lg {{ config()->string('uat.bubble.classes.button') }}"
+        @class([
+            'relative inline-flex h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold shadow-lg',
+            'touch-none' => config()->boolean('uat.bubble.draggable'),
+            config()->string('uat.bubble.classes.button'),
+        ])
     >
         @include('uat::partials.icons.checklist')
 

@@ -111,10 +111,12 @@ If you only want to see the bubble, use `composer serve` in this repository. Thi
 
 - It shows a test bubble on each page.
   - Only approved users see the bubble. Guests never see it.
+  - If the tester has no scenarios and no session in progress, the bubble does not show.
   - The list in the bubble shows the active scenarios that the tester did not complete.
   - A scenario goes out of the list when the tester completes it. A small link below the list shows the completed scenarios of the tester.
   - A badge shows the number of scenarios that the tester did not complete.
   - You can put the bubble in each of the four corners.
+  - The tester can drag the bubble to a different place. The browser remembers the place.
 - It starts a session immediately when the tester clicks a scenario.
   - There is no screen between the list and the steps.
   - The description and the preconditions are above the steps. They close after the first verdict.
@@ -242,6 +244,7 @@ php artisan vendor:publish --provider="Boeq\Uat\ServiceProvider" --tag="config"
 | `default_locale` | The language that the bubble shows if a translation is missing. |
 | `feedback.min_length` | The minimum length of a feedback description. The default is 10 characters. |
 | `bubble.position` | The corner of the bubble: `bottom-right`, `bottom-left`, `top-right` or `top-left`. |
+| `bubble.draggable` | Set it to `false` to keep the bubble in its corner. The default is `true`. |
 | `bubble.classes` | The Tailwind classes for the colours and for the position above other layers. |
 | `bubble.links_in_new_tab` | Set it to `true` to open links to your own pages in a new tab. |
 | `bubble.prefix`, `bubble.middleware` | The route prefix and the middleware of the bubble. The defaults are `uat` and `web`. |

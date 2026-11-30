@@ -23,6 +23,18 @@ final class BubbleTest extends TestCase
     }
 
     #[Test]
+    public function it_renders_nothing_without_scenarios(): void
+    {
+        Scenario::factory()->create();
+
+        $this->actingAs(Tester::query()->create());
+
+        $this
+            ->blade('<x-uat::bubble />')
+            ->assertDontSee('uat-bubble');
+    }
+
+    #[Test]
     public function it_renders_the_scenarios(): void
     {
         $scenario = Scenario::factory()->active()->create();

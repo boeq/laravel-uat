@@ -27,6 +27,9 @@ return [
         /* bottom-right, bottom-left, top-right or top-left */
         'position' => 'bottom-right',
 
+        /* Testers can drag the bubble anywhere on the page, their browser remembers where they put it */
+        'draggable' => true,
+
         /* Links to pages of this application open in the same tab, external links always open in a new tab */
         'links_in_new_tab' => false,
 

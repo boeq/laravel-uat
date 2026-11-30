@@ -4,6 +4,7 @@
     id="uat-bubble"
     data-uat-url="{{ route('uat.bubble.show') }}"
     data-uat-error="{{ __('uat::bubble.error') }}"
+    @if (config()->boolean('uat.bubble.draggable')) data-uat-draggable @endif
     @class([
         'fixed m-4 flex gap-3',
         'bottom-0 right-0 flex-col items-end' => $position === Position::BottomRight,
