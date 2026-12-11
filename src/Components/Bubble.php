@@ -44,7 +44,7 @@ class Bubble extends Component
 
         $this->scenarioList = $this->scenarios->list($tester);
 
-        return $this->scenarioList->isNotEmpty();
+        return $this->scenarioList->contains(fn (ScenarioProgressData $progress): bool => ! $progress->isFinished());
     }
 
     #[\Override]

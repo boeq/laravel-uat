@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Boeq\Uat\Tests\Components;
 
+use Boeq\Uat\Enums\SessionStatus;
 use Boeq\Uat\Models\Scenario;
 use Boeq\Uat\Models\ScenarioTranslation;
 use Boeq\Uat\Models\Session;
@@ -32,6 +33,37 @@ final class BubbleTest extends TestCase
         $this
             ->blade('<x-uat::bubble />')
             ->assertDontSee('uat-bubble');
+    }
+
+    #[Test]
+    public function it_renders_nothing_when_all_scenarios_are_finished(): void
+    {
+        $tester = Tester::query()->create();
+
+        $scenario = Scenario::factory()->active()->create();
+        Session::factory()->for($tester, 'tester')->for($scenario)->create(['status' => SessionStatus::Completed, 'completed_at' => now()]);
+
+        $this->actingAs($tester);
+
+        $this
+            ->blade('<x-uat::bubble />')
+            ->assertDontSee('uat-bubble');
+    }
+
+    #[Test]
+    public function it_renders_a_finished_scenario_that_needs_a_retest(): void
+    {
+        $tester = Tester::query()->create();
+
+        $scenario = Scenario::factory()->active()->create(['ready_for_retest_at' => now()]);
+        ScenarioTranslation::factory()->create(['scenario_id' => $scenario->id, 'title' => '::title::']);
+        Session::factory()->for($tester, 'tester')->for($scenario)->create(['status' => SessionStatus::Completed, 'completed_at' => now()->subDay()]);
+
+        $this->actingAs($tester);
+
+        $this
+            ->blade('<x-uat::bubble />')
+            ->assertSeeInOrder(['id="uat-bubble"', '::title::'], false);
     }
 
     #[Test]

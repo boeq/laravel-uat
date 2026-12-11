@@ -111,7 +111,7 @@ If you only want to see the bubble, use `composer serve` in this repository. Thi
 
 - It shows a test bubble on each page.
   - Only approved users see the bubble. Guests never see it.
-  - If the tester has no scenarios and no session in progress, the bubble does not show.
+  - If the tester has no scenarios to test and no session in progress, the bubble does not show. Scenarios that the tester completed do not count, unless they are ready for a retest.
   - The list in the bubble shows the active scenarios that the tester did not complete.
   - A scenario goes out of the list when the tester completes it. A small link below the list shows the completed scenarios of the tester.
   - A badge shows the number of scenarios that the tester did not complete.
